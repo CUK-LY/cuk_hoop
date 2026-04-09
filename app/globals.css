@@ -1,26 +1,113 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #050505;
+  --foreground: #f5f5f5;
+  --cyber-line: #333333;
+  --cyber-accent: #ff6b00;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cyber-line: var(--cyber-line);
+  --color-cyber-accent: var(--cyber-accent);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
   }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cyber-page-enter {
+  animation: fade-in-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-display {
+  /* System fonts to avoid remote font build issues. */
+  font-family: Impact, "Arial Black", var(--font-inter), ui-sans-serif, system-ui,
+    sans-serif;
+}
+
+.cyber-grid-bg {
+  background-color: #050505;
+  background-image:
+    linear-gradient(to right, rgba(51, 51, 51, 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(51, 51, 51, 0.55) 1px, transparent 1px);
+  background-size: 36px 36px;
+  background-position: center top;
+  background-attachment: fixed;
+}
+
+.neon-hoop-number {
+  font-family: Impact, "Arial Black", var(--font-inter), sans-serif;
+  font-weight: 700;
+  color: var(--cyber-accent);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-shadow:
+    0 0 12px rgba(255, 107, 0, 0.95),
+    0 0 32px rgba(255, 107, 0, 0.65),
+    0 0 64px rgba(255, 107, 0, 0.4),
+    0 0 120px rgba(255, 107, 0, 0.22);
+}
+
+.glass-btn {
+  border: 1px solid var(--cyber-line);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition:
+    background 75ms ease-out,
+    color 75ms ease-out,
+    border-color 75ms ease-out,
+    transform 75ms ease-out;
+}
+
+.glass-btn:hover:not(:disabled) {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  transform: scale(0.98);
+}
+
+.glass-btn:disabled {
+  transform: none;
+}
+
+.glass-btn-icon {
+  border: 1px solid var(--cyber-line);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    background 75ms ease-out,
+    color 75ms ease-out,
+    border-color 75ms ease-out,
+    transform 75ms ease-out;
+}
+
+.glass-btn-icon:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #444444;
+  transform: scale(0.98);
+}
+
+.glass-btn-icon:disabled {
+  transform: none;
 }
